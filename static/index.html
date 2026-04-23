@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Studio | Editor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>✨ AI Image Studio</h1>
+            <p>Generate, Edit, and Analyze your ideas.</p>
+        </header>
+
+        <main>
+            <section class="card panel">
+                <h2>1. Generator</h2>
+                <div class="input-group">
+                    <textarea id="promptInput" placeholder="A futuristic city with flying cars..."></textarea>
+                    <button id="generateBtn" class="primary-btn">Generate Image</button>
+                </div>
+            </section>
+
+            <div id="loadingIndicator" class="loading hidden">
+                <div class="spinner"></div>
+                <p id="loadingMsg">Weaving pixels...</p>
+            </div>
+
+            <section id="resultSection" class="hidden">
+                <div class="image-showcase card panel">
+                    <div id="editorWorkspace" class="editor-workspace">
+                        <img id="resultImage" alt="Generated Output" crossorigin="anonymous" />
+                        <div id="faceTagsContainer"></div>
+                    </div>
+                    
+                    <div class="tools-bar">
+                        <button id="cropToggleBtn" class="action-btn">✂️ Crop</button>
+                        <button id="applyCropBtn" class="action-btn primary-hollow hidden">✅ Apply</button>
+                        
+                        <button id="removeBgBtn" class="action-btn">🎭 Rm Background</button>
+                        <button id="scanFacesBtn" class="action-btn">😊 Scan Faces</button>
+                    </div>
+
+                    <div class="sliders-panel">
+                        <h4>🎨 Adjustments</h4>
+                        <div class="slider-group">
+                            <label>Brightness: <span id="brightVal">100</span>%</label>
+                            <input type="range" id="brightRange" min="0" max="200" value="100">
+                        </div>
+                        <div class="slider-group">
+                            <label>Contrast: <span id="contVal">100</span>%</label>
+                            <input type="range" id="contRange" min="0" max="200" value="100">
+                        </div>
+                        <button id="applyFiltersBtn" class="action-btn small-btn">Apply Adjustments</button>
+                    </div>
+
+                    <div class="tools-bar export-bar">
+                        <button id="variationBtn" class="action-btn action-border">🔄 DALL-E Variation</button>
+                        <a id="downloadBtn" download="studio-image.png" class="action-btn action-border">⬇️ Download</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
